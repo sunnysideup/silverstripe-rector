@@ -1,10 +1,10 @@
-# 66 Rules Overview
+# 70 Rules Overview
 
 <br>
 
 ## Categories
 
-- [Rector](#rector) (66)
+- [Rector](#rector) (70)
 
 <br>
 
@@ -323,6 +323,20 @@ Convert array option definitions to InputOption objects in `getOptions()`.
 +        new \Symfony\Component\Console\Input\InputOption('limit', 'l', InputOption::VALUE_OPTIONAL, 'Limit number of examples')
      ];
  }
+```
+
+<br>
+
+### CsvFunctionsEscapeArgumentRector
+
+PHP 8.4 (Silverstripe 6.0): set the escape argument of `fputcsv()`, `fgetcsv()` and `str_getcsv()` explicitly.
+
+- class: [`Netwerkstatt\SilverstripeRector\Rector\Deprecations\CsvFunctionsEscapeArgumentRector`](../scripts/../src/Rector/Deprecations/CsvFunctionsEscapeArgumentRector.php)
+
+```diff
+@@ -1,1 +1,1 @@
+-fputcsv($handle, $row);
++fputcsv($handle, $row, escape: '\\');
 ```
 
 <br>
@@ -714,6 +728,30 @@ Code Style: Translates Silverstripe ORM `sort()` calls from string notation to a
 
 <br>
 
+### MetaTagsHookReturnsStringRector
+
+Silverstripe 6.0: make sure the `updateMetaTags()` extension hook ends up with a string, not an array.
+
+- class: [`Netwerkstatt\SilverstripeRector\Rector\CMS\MetaTagsHookReturnsStringRector`](../scripts/../src/Rector/CMS/MetaTagsHookReturnsStringRector.php)
+
+```diff
+@@ -1,9 +1,12 @@
+ use SilverStripe\Core\Extension;
+
+ class MyExtension extends Extension
+ {
+     public function updateMetaTags(&$tags)
+     {
+         $tags[] = '<meta name="robots" content="noindex">';
++        if (is_array($tags)) {
++            $tags = implode("\n", $tags);
++        }
+     }
+ }
+```
+
+<br>
+
 ### MigrateTaskRunToPolyExecutionRector
 
 Migrates old `Task->run()` syntax to PolyExecution with Input/Output objects
@@ -937,6 +975,31 @@ Silverstripe: Remove deprecation comments that are no longer applicable after up
 -     */
      public function newMethod()
      {
+     }
+ }
+```
+
+<br>
+
+### RemoveVerboseInputOptionRector
+
+Silverstripe 6.0: remove the "verbose" option from `getOptions()` of a BuildTask / PolyCommand, because it exists already.
+
+- class: [`Netwerkstatt\SilverstripeRector\Rector\Console\RemoveVerboseInputOptionRector`](../scripts/../src/Rector/Console/RemoveVerboseInputOptionRector.php)
+
+```diff
+@@ -1,13 +1,12 @@
+ use SilverStripe\Dev\BuildTask;
+ use Symfony\Component\Console\Input\InputOption;
+
+ class MyTask extends BuildTask
+ {
+     public function getOptions(): array
+     {
+         return [
+-            new InputOption('verbose', 'v', InputOption::VALUE_NONE, 'Verbose output'),
+             new InputOption('limit', 'l', InputOption::VALUE_REQUIRED, 'Limit'),
+         ];
      }
  }
 ```
@@ -1278,6 +1341,20 @@ Adds TODO upgrade comments and attempts to auto-fix methods that should use an a
 -$value = $service->oldMethod($arg);
 +/** @TODO SSU RECTOR UPGRADE TASK - SomeClass::oldMethod: use newMethod() instead. */
 +$value = $service->newMethod($arg);
+```
+
+<br>
+
+### UserErrorToExceptionRector
+
+Silverstripe 6.0 / PHP 8.4: replace `user_error()` / `trigger_error()` with E_USER_ERROR by throwing an exception. InvalidArgumentException is used for messages about wrong values ("must be", "invalid", ...), RuntimeException for everything else.
+
+- class: [`Netwerkstatt\SilverstripeRector\Rector\Deprecations\UserErrorToExceptionRector`](../scripts/../src/Rector/Deprecations/UserErrorToExceptionRector.php)
+
+```diff
+@@ -1,1 +1,1 @@
+-user_error('Mode must be either "add" or "remove" or not set at all', E_USER_ERROR);
++throw new \InvalidArgumentException('Mode must be either "add" or "remove" or not set at all');
 ```
 
 <br>

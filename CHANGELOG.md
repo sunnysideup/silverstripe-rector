@@ -25,6 +25,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `phpcs` reports long lines as warnings only.
 
 ### Added
+- `MetaTagsHookReturnsStringRector` (Silverstripe 6.0): the `updateMetaTags()` extension hook has to end up with a string.
+  If the hook treats `$tags` as an array (`$tags[] = ...`, `$tags = [...]`, `array_*()`, `foreach`) or sets it to
+  something that is not a string, `if (is_array($tags)) { $tags = implode("\n", $tags); }` is added at the end of the
+  method and before every `return`. `MetaTags()` / `updateMetaTags()` methods that return an array return an
+  imploded string instead.
+- `UserErrorToExceptionRector` (Silverstripe 6.0 / PHP 8.4): `user_error()` / `trigger_error()` with `E_USER_ERROR`
+  become `throw new \InvalidArgumentException(...)` (message talks about wrong values) or `\RuntimeException`.
+- `CsvFunctionsEscapeArgumentRector` (Silverstripe 6.0 / PHP 8.4): adds `escape: '\\'` to `fputcsv()`, `fgetcsv()` and
+  `str_getcsv()`, also when the project does not require PHP 8.4 yet (Rector's own rule needs that).
+- `RemoveVerboseInputOptionRector` (Silverstripe 6.0): removes the `verbose` option from `getOptions()` of a
+  `BuildTask` / `PolyCommand`, as it exists already.
+- `SilverStripe\Console\PolyOutput` is renamed to `SilverStripe\PolyExecution\PolyOutput` in the 6.0 set.
 - `SetListIntegrityTest` makes sure every constant of `SilverstripeSetList` and `SilverstripeLevelSetList` points to
   a config that exists and loads.
 

@@ -10,15 +10,19 @@ use Netwerkstatt\SilverstripeRector\Rector\BuildTask\EnsureExecuteReturnsCommand
 use Netwerkstatt\SilverstripeRector\Rector\BuildTask\MigrateTaskRunToPolyExecutionRector;
 use Netwerkstatt\SilverstripeRector\Rector\BuildTask\BuildTaskToExecuteRector;
 use Netwerkstatt\SilverstripeRector\Rector\BuildTask\PolyCommandGetOptionsPublicRector;
+use Netwerkstatt\SilverstripeRector\Rector\CMS\MetaTagsHookReturnsStringRector;
 use Netwerkstatt\SilverstripeRector\Rector\CMS\RenameCurrentPageIdToCurrentRecordIdRector;
 use Netwerkstatt\SilverstripeRector\Rector\CMS\ReplacePageTypeClassesRector;
 use Netwerkstatt\SilverstripeRector\Rector\Console\ConvertArrayToInputOptionRector;
+use Netwerkstatt\SilverstripeRector\Rector\Console\RemoveVerboseInputOptionRector;
 use Netwerkstatt\SilverstripeRector\Rector\Control\AddParentConstructToControllerRector;
 use Netwerkstatt\SilverstripeRector\Rector\Control\ReplaceHasCurrWithCurrRector;
 use Netwerkstatt\SilverstripeRector\Rector\Control\UpdateControllerRenderSignatureRector;
 use Netwerkstatt\SilverstripeRector\Rector\DataObject\DataObjectDebugReturnTypeRector;
 use Netwerkstatt\SilverstripeRector\Rector\DataObject\DataObjectGetByIdToByIDRector;
+use Netwerkstatt\SilverstripeRector\Rector\Deprecations\CsvFunctionsEscapeArgumentRector;
 use Netwerkstatt\SilverstripeRector\Rector\Deprecations\RemoveVersionedGridFieldStateRector;
+use Netwerkstatt\SilverstripeRector\Rector\Deprecations\UserErrorToExceptionRector;
 use Netwerkstatt\SilverstripeRector\Rector\Misc\BuildTaskUpdateRector;
 use Netwerkstatt\SilverstripeRector\Rector\Misc\RemoveSilverstripeDeprecationCommentRector;
 use Netwerkstatt\SilverstripeRector\Rector\Forms\FormFieldValidateSignatureRector;
@@ -68,6 +72,9 @@ return static function (RectorConfig $rectorConfig): void {
         'SilverStripe\ExternalLinks\Tasks\CurlLinkChecker' => 'SilverStripe\Reports\ExternalLinks\Tasks\CurlLinkChecker',
         'SilverStripe\ExternalLinks\Tasks\LinkChecker' => 'SilverStripe\Reports\ExternalLinks\Tasks\LinkChecker',
 
+
+        // PolyOutput lives in the PolyExecution namespace
+        'SilverStripe\Console\PolyOutput' => 'SilverStripe\PolyExecution\PolyOutput',
 
         //removed extensions
         'SilverStripe\ORM\DataExtension' => 'SilverStripe\Core\Extension',
@@ -196,6 +203,10 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->rule(FormFieldValidateSignatureRector::class);
     $rectorConfig->rule(FormFieldValueToGetValueRector::class);
     $rectorConfig->rule(FormFieldCompositeDatabaseFieldsReturnTypeRector::class);
+    $rectorConfig->rule(MetaTagsHookReturnsStringRector::class);
+    $rectorConfig->rule(UserErrorToExceptionRector::class);
+    $rectorConfig->rule(CsvFunctionsEscapeArgumentRector::class);
+    $rectorConfig->rule(RemoveVerboseInputOptionRector::class);
     $rectorConfig->rule(RenameCurrentPageIdToCurrentRecordIdRector::class);
     $rectorConfig->rule(ReplacePageTypeClassesRector::class);
     $rectorConfig->rule(ConvertArrayToInputOptionRector::class);
