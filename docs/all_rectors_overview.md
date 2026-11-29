@@ -1,10 +1,10 @@
-# 70 Rules Overview
+# 71 Rules Overview
 
 <br>
 
 ## Categories
 
-- [Rector](#rector) (70)
+- [Rector](#rector) (71)
 
 <br>
 
@@ -1154,6 +1154,28 @@ Silverstripe 5.4: Replace deprecated null arguments with explicit defaults.
 @@ -1,1 +1,1 @@
 -$result->addError("Message", "bad", null, null);
 +$result->addError("Message", "bad", "", ValidationResult::CAST_TEXT);
+```
+
+<br>
+
+### ReplaceUnimportedRemovedClassRector
+
+Silverstripe: Replace removed classes that are used by short name without being imported
+
+:wrench: **configure it!**
+
+- class: [`Netwerkstatt\SilverstripeRector\Rector\Misc\ReplaceUnimportedRemovedClassRector`](../scripts/../src/Rector/Misc/ReplaceUnimportedRemovedClassRector.php)
+
+```diff
+@@ -1,5 +1,7 @@
+ namespace App\Extensions;
+
+-class MyExtension extends DataExtension
++use SilverStripe\Core\Extension;
++
++class MyExtension extends Extension
+ {
+ }
 ```
 
 <br>

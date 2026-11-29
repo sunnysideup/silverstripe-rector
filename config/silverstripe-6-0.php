@@ -25,6 +25,7 @@ use Netwerkstatt\SilverstripeRector\Rector\Deprecations\RemoveVersionedGridField
 use Netwerkstatt\SilverstripeRector\Rector\Deprecations\UserErrorToExceptionRector;
 use Netwerkstatt\SilverstripeRector\Rector\Misc\BuildTaskUpdateRector;
 use Netwerkstatt\SilverstripeRector\Rector\Misc\RemoveSilverstripeDeprecationCommentRector;
+use Netwerkstatt\SilverstripeRector\Rector\Misc\ReplaceUnimportedRemovedClassRector;
 use Netwerkstatt\SilverstripeRector\Rector\Forms\FormFieldValidateSignatureRector;
 use Netwerkstatt\SilverstripeRector\Rector\Forms\FormFieldValueToGetValueRector;
 use Netwerkstatt\SilverstripeRector\Rector\Forms\FormFieldCompositeDatabaseFieldsReturnTypeRector;
@@ -73,6 +74,10 @@ return static function (RectorConfig $rectorConfig): void {
         'SilverStripe\ExternalLinks\Tasks\LinkChecker' => 'SilverStripe\Reports\ExternalLinks\Tasks\LinkChecker',
 
 
+        // Validation classes live in SilverStripe\Core\Validation (never in SilverStripe\ORM\Validation)
+        'SilverStripe\ORM\Validation\ValidationResult' => 'SilverStripe\Core\Validation\ValidationResult',
+        'SilverStripe\ORM\Validation\ValidationException' => 'SilverStripe\Core\Validation\ValidationException',
+
         // PolyOutput lives in the PolyExecution namespace
         'SilverStripe\Console\PolyOutput' => 'SilverStripe\PolyExecution\PolyOutput',
 
@@ -81,6 +86,12 @@ return static function (RectorConfig $rectorConfig): void {
         'SilverStripe\CMS\Model\SiteTreeExtension' => 'SilverStripe\Core\Extension',
         'SilverStripe\Admin\LeftAndMainExtension' => 'SilverStripe\Core\Extension',
 
+    ]);
+    // fixes `extends DataExtension` etc. when the import was swapped/removed but the usage was left behind
+    $rectorConfig->ruleWithConfiguration(ReplaceUnimportedRemovedClassRector::class, [
+        'SilverStripe\\ORM\\DataExtension' => 'SilverStripe\\Core\\Extension',
+        'SilverStripe\\CMS\\Model\\SiteTreeExtension' => 'SilverStripe\\Core\\Extension',
+        'SilverStripe\\Admin\\LeftAndMainExtension' => 'SilverStripe\\Core\\Extension',
     ]);
     $rectorConfig->importNames();
     $rectorConfig->removeUnusedImports();

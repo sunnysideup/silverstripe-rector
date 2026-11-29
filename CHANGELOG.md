@@ -25,6 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `phpcs` reports long lines as warnings only.
 
 ### Added
+- `ReplaceUnimportedRemovedClassRector` (Silverstripe 6.0): replaces removed classes that are used by short name
+  without an import, e.g. `extends DataExtension` in a namespace where the `use` statement was swapped or removed by
+  another upgrade tool (`DataExtension`, `SiteTreeExtension`, `LeftAndMainExtension` => `SilverStripe\Core\Extension`).
+- Silverstripe 6.0: `SilverStripe\ORM\Validation\ValidationResult` and `ValidationException` (a namespace that
+  never existed, produced by other upgrade tools) are renamed to `SilverStripe\Core\Validation\*`.
 - `MetaTagsHookReturnsStringRector` (Silverstripe 6.0): the `updateMetaTags()` extension hook has to end up with a string.
   If the hook treats `$tags` as an array (`$tags[] = ...`, `$tags = [...]`, `array_*()`, `foreach`) or sets it to
   something that is not a string, `if (is_array($tags)) { $tags = implode("\n", $tags); }` is added at the end of the
