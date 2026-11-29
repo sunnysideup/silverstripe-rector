@@ -19,6 +19,7 @@ use Netwerkstatt\SilverstripeRector\Rector\Control\AddParentConstructToControlle
 use Netwerkstatt\SilverstripeRector\Rector\Control\ReplaceHasCurrWithCurrRector;
 use Netwerkstatt\SilverstripeRector\Rector\Control\UpdateControllerRenderSignatureRector;
 use Netwerkstatt\SilverstripeRector\Rector\DataObject\DataObjectDebugReturnTypeRector;
+use Netwerkstatt\SilverstripeRector\Rector\DataObject\DataObjectValidateReturnTypeRector;
 use Netwerkstatt\SilverstripeRector\Rector\DataObject\DataObjectGetByIdToByIDRector;
 use Netwerkstatt\SilverstripeRector\Rector\Deprecations\CsvFunctionsEscapeArgumentRector;
 use Netwerkstatt\SilverstripeRector\Rector\Deprecations\RemoveVersionedGridFieldStateRector;
@@ -211,6 +212,7 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->rule(PolyCommandGetOptionsPublicRector::class);
     $rectorConfig->rule(DataObjectGetToClassGetRector::class);
     $rectorConfig->rule(DataObjectDebugReturnTypeRector::class);
+    $rectorConfig->rule(DataObjectValidateReturnTypeRector::class);
     $rectorConfig->rule(FormFieldValidateSignatureRector::class);
     $rectorConfig->rule(FormFieldValueToGetValueRector::class);
     $rectorConfig->rule(FormFieldCompositeDatabaseFieldsReturnTypeRector::class);

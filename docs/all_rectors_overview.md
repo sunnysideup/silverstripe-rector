@@ -1,10 +1,10 @@
-# 71 Rules Overview
+# 72 Rules Overview
 
 <br>
 
 ## Categories
 
-- [Rector](#rector) (71)
+- [Rector](#rector) (72)
 
 <br>
 
@@ -501,6 +501,26 @@ Silverstripe 6.1: Replace DataObject static methods with fluent equivalents usin
 +MyClass::get()->byID(1);
 +MyClass::get()->setUseCache(true)->filter(['Email' => $email])->first();
 +MyClass::get()->byID(1)->delete();
+```
+
+<br>
+
+### DataObjectValidateReturnTypeRector
+
+Silverstripe 6.0: `DataObject::validate()` has the return type ValidationResult, so overrides need it too
+
+- class: [`Netwerkstatt\SilverstripeRector\Rector\DataObject\DataObjectValidateReturnTypeRector`](../scripts/../src/Rector/DataObject/DataObjectValidateReturnTypeRector.php)
+
+```diff
+@@ -1,7 +1,7 @@
+ class MyObject extends \SilverStripe\ORM\DataObject
+ {
+-    public function validate()
++    public function validate(): \SilverStripe\Core\Validation\ValidationResult
+     {
+         return parent::validate();
+     }
+ }
 ```
 
 <br>

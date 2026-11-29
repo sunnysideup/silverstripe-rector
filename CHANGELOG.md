@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `phpcs` reports long lines as warnings only.
 
 ### Added
+- `DataObjectValidateReturnTypeRector` (Silverstripe 6.0): `validate()` overrides in `DataObject` subclasses get the
+  `SilverStripe\Core\Validation\ValidationResult` return type, fixing the "Declaration must be compatible" fatal error.
 - `ReplaceUnimportedRemovedClassRector` (Silverstripe 6.0): replaces removed classes that are used by short name
   without an import, e.g. `extends DataExtension` in a namespace where the `use` statement was swapped or removed by
   another upgrade tool (`DataExtension`, `SiteTreeExtension`, `LeftAndMainExtension` => `SilverStripe\Core\Extension`).
