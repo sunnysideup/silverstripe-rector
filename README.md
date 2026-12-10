@@ -11,6 +11,7 @@ A developer utility for automatically upgrading deprecated code for Silverstripe
 - [About rector](#about-rector)
 - [Installation](#installation)
 - [Running rector](#running-rector)
+- [Opt-in rules](#opt-in-rules)
 - [Docs](#docs)
 - [IDE Support (PHPStorm)](#ide-support-phpstorm)
 - [Other useful modules you should know about](#other-useful-modules-you-should-know-about)
@@ -99,6 +100,26 @@ The option `--dry-run` prints the code changes; if you're happy with the changes
   - `--xdebug` switch that allows running xdebug.
 
 See `vendor/bin/rector --help` for more options.
+
+## Opt-in rules
+
+`AddModernImageExtensionsRector` is included in `SilverstripeSetList::SS_6_2` with its default settings. To change the
+trigger or added extensions, or to use it without the set, configure it in your own `rector.php`:
+
+```php
+use Netwerkstatt\SilverstripeRector\Rector\Forms\AddModernImageExtensionsRector;
+
+return RectorConfig::configure()
+    ->withConfiguredRule(AddModernImageExtensionsRector::class, [
+        AddModernImageExtensionsRector::TRIGGER_EXTENSIONS => ['jpg', 'jpeg', 'png'],
+        AddModernImageExtensionsRector::EXTENSIONS_TO_ADD => ['webp', 'avif'],
+    ]);
+```
+
+It only changes literal arrays in `setAllowedExtensions()` calls. Variables and constants are left alone.
+
+Rector cannot change the global YAML config. Make sure `webp` and `avif` are also in `SilverStripe\Assets\File`
+`allowed_extensions` (and your `app_categories`), and that the server image library (GD or Imagick) supports AVIF.
 
 ## Docs
 * [Changelog](./CHANGELOG.md)

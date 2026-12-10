@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Netwerkstatt\SilverstripeRector\Rector\Forms\AddModernImageExtensionsRector;
 use Netwerkstatt\SilverstripeRector\Rector\ORM\GetIDListToColumnIDRector;
 use Rector\Config\RectorConfig;
 use Rector\Php81\Rector\MethodCall\SpatieEnumMethodCallToEnumConstRector;
@@ -13,6 +14,7 @@ return static function (RectorConfig $rectorConfig): void {
         new MethodCallRename('SilverStripe\Forms\FieldList', 'dataFields', 'getDataFields'),
     ]);
     $rectorConfig->rule(GetIDListToColumnIDRector::class);
+    $rectorConfig->rule(AddModernImageExtensionsRector::class);
     // This rector causes issues with the SpatieEnumMethodCallToEnumConstRector, so we skip it for now until we can find a solution.
     // HERE IS THE ERROR WE GET:
     // -        $records = $ownerClass::get()->where(implode(' OR ', $where));

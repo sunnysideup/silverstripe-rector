@@ -1,10 +1,10 @@
-# 72 Rules Overview
+# 73 Rules Overview
 
 <br>
 
 ## Categories
 
-- [Rector](#rector) (72)
+- [Rector](#rector) (73)
 
 <br>
 
@@ -27,6 +27,22 @@ Code Style: Adds `@config` property to predefined private statics, e.g. `$db` or
 +    */
      private static $db = [];
  }
+```
+
+<br>
+
+### AddModernImageExtensionsRector
+
+Add webp/avif to `setAllowedExtensions()` on upload fields that already allow jpg or png
+
+:wrench: **configure it!**
+
+- class: [`Netwerkstatt\SilverstripeRector\Rector\Forms\AddModernImageExtensionsRector`](../scripts/../src/Rector/Forms/AddModernImageExtensionsRector.php)
+
+```diff
+@@ -1,1 +1,1 @@
+-UploadField::create('Image')->setAllowedExtensions(['jpg', 'jpeg', 'png']);
++UploadField::create('Image')->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp', 'avif']);
 ```
 
 <br>

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `AddModernImageExtensionsRector` (included in `SS_6_2`): adds `webp` and `avif` to literal
+  `setAllowedExtensions()` arrays on `UploadField`, `FileField` and `Upload_Validator` that already allow `jpg`,
+  `jpeg` or `png`.
+
 ### Fixed
 - `UseCreateRector` produced invalid PHP (`Foo::create(...))->bar()`) for `(new Foo(...))->bar()` when combined with
   Rector's PHP 8.4 `NewMethodCallWithoutParenthesesRector`.
